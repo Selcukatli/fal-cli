@@ -1372,7 +1372,7 @@ const runDirectGeneration = async (options) => {
   imagesPerModel = 1;
 
   // Set output directory
-  outputDirectory = path.resolve(options.output);
+  outputDirectory = options.output ? path.resolve(options.output) : path.join(process.cwd(), 'generated-images');
 
   // Generate
   await generateImages();
