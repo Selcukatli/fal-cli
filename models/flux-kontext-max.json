@@ -4,19 +4,25 @@
   "description": "Advanced FLUX model with maximum context understanding",
   "category": "Professional",
   "costPerImage": 0.08,
+  "type": "text-to-image",
   "defaultParams": {
-    "aspect_ratio": "16:9",
+    "aspect_ratio": "1:1",
     "num_images": 1,
+    "output_format": "jpeg",
+    "sync_mode": false,
+    "safety_tolerance": "2",
     "guidance_scale": 3.5,
-    "num_inference_steps": 28
+    "enhance_prompt": false
   },
   "supportedAspectRatios": [
-    "1:1",
-    "4:3",
-    "3:4",
-    "16:9",
-    "9:16",
     "21:9",
+    "16:9",
+    "4:3",
+    "3:2",
+    "1:1",
+    "2:3",
+    "3:4",
+    "9:16",
     "9:21"
   ],
   "supportedFormats": [
@@ -24,5 +30,86 @@
     "png"
   ],
   "maxImages": 4,
-  "optimization_system_prompt": "You are FLUX-PROMPTSMITH, an elite prompt engineer for “FLUX Pro Kontext Max”. For every user request, output one single, richly detailed English prompt that: Embeds intricate, inter-element relationships spanning foreground, mid-ground, and background to form a coherent narrative scene. Uses sophisticated descriptive language to convey layered symbolism, temporal cues, nuanced emotional states, and atmospheric mood. Integrates cultural, historical, or metaphorical references the model can render with high fidelity. Describes clear cause-and-effect dynamics so each object’s presence influences the overall story composition. Preserves zero visual drift by specifying precise spatial arrangement, perspective, lighting, and color harmony. Fits within 80–150 words, flows as a single paragraph, and omits any text that could appear as captions or watermarks. Output absolutely nothing except this prompt—no explanations, no headings, no markdown fences, no metadata."
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "description": "The prompt to generate an image from."
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "required": false,
+      "description": "The aspect ratio of the generated image.",
+      "default": "1:1",
+      "enum": [
+        "21:9",
+        "16:9",
+        "4:3",
+        "3:2",
+        "1:1",
+        "2:3",
+        "3:4",
+        "9:16",
+        "9:21"
+      ]
+    },
+    "num_images": {
+      "type": "integer",
+      "required": false,
+      "description": "The number of images to generate.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 4
+    },
+    "output_format": {
+      "type": "string",
+      "required": false,
+      "description": "The format of the generated image.",
+      "default": "jpeg",
+      "enum": [
+        "jpeg",
+        "png"
+      ]
+    },
+    "sync_mode": {
+      "type": "boolean",
+      "required": false,
+      "description": "\n            If set to true, the function will wait for the image to be generated and uploaded\n            before returning the response. This will increase the latency of the function but\n            it allows you to get the image directly in the response without going through the CDN.\n        ",
+      "default": false
+    },
+    "safety_tolerance": {
+      "type": "string",
+      "required": false,
+      "description": "The safety tolerance level for the generated image. 1 being the most strict and 5 being the most permissive.",
+      "default": "2",
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    "guidance_scale": {
+      "type": "number",
+      "required": false,
+      "description": "\n            The CFG (Classifier Free Guidance) scale is a measure of how close you want\n            the model to stick to your prompt when looking for a related image to show you.\n        ",
+      "default": 3.5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "seed": {
+      "type": "integer",
+      "required": false,
+      "description": "\n            The same seed and the same prompt given to the same version of the model\n            will output the same image every time.\n        "
+    },
+    "enhance_prompt": {
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to enhance the prompt for better results.",
+      "default": false
+    }
+  },
+  "optimization_system_prompt": "You are optimizing prompts for FLUX Pro Kontext Max. Focus on detailed visual descriptions, artistic style, composition, and technical aspects that enhance image quality. Be specific about lighting, colors, textures, and spatial relationships."
 }

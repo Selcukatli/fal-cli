@@ -4,14 +4,112 @@
   "description": "Professional FLUX model with enhanced context understanding",
   "category": "Professional",
   "costPerImage": 0.04,
+  "type": "text-to-image",
   "defaultParams": {
-    "aspect_ratio": "16:9",
+    "aspect_ratio": "1:1",
     "num_images": 1,
+    "output_format": "jpeg",
+    "sync_mode": false,
+    "safety_tolerance": "2",
     "guidance_scale": 3.5,
-    "num_inference_steps": 28
+    "enhance_prompt": false
   },
-  "supportedAspectRatios": ["1:1", "4:3", "3:4", "16:9", "9:16", "21:9", "9:21"],
-  "supportedFormats": ["jpeg", "png"],
+  "supportedAspectRatios": [
+    "21:9",
+    "16:9",
+    "4:3",
+    "3:2",
+    "1:1",
+    "2:3",
+    "3:4",
+    "9:16",
+    "9:21"
+  ],
+  "supportedFormats": [
+    "jpeg",
+    "png"
+  ],
   "maxImages": 4,
-  "optimization_system_prompt": "You are optimizing prompts for FLUX Pro Kontext, which excels at contextual coherence and maintaining consistency across compositional elements. This model interprets prompts through sophisticated contextual understanding, preserving character consistency and spatial relationships better than standard models. Focus on: 1) Structure prompts with clear contextual relationships between elements - the model excels when objects, people, and environments have logical connections. 2) Use detailed descriptive language for spatial arrangements and compositional balance - the model responds well to specific positioning and environmental context. 3) Emphasize character consistency and environmental coherence - describe how elements relate to each other within the scene. 4) Leverage the model's strength in maintaining visual consistency across complex scenes with multiple focal points. 5) Include contextual details that establish mood, atmosphere, and logical scene progression. 6) Structure prompts with layered descriptions that build context progressively. Example optimizations: 'office meeting' → 'boardroom scene with executives seated around polished conference table, each participant engaged in collaborative discussion, natural light streaming through tall windows illuminating documents spread across table surface, body language conveying attentive focus, modern architectural elements creating structured professional environment'"
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "description": "The prompt to generate an image from."
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "required": false,
+      "description": "The aspect ratio of the generated image.",
+      "default": "1:1",
+      "enum": [
+        "21:9",
+        "16:9",
+        "4:3",
+        "3:2",
+        "1:1",
+        "2:3",
+        "3:4",
+        "9:16",
+        "9:21"
+      ]
+    },
+    "num_images": {
+      "type": "integer",
+      "required": false,
+      "description": "The number of images to generate.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 4
+    },
+    "output_format": {
+      "type": "string",
+      "required": false,
+      "description": "The format of the generated image.",
+      "default": "jpeg",
+      "enum": [
+        "jpeg",
+        "png"
+      ]
+    },
+    "sync_mode": {
+      "type": "boolean",
+      "required": false,
+      "description": "\n            If set to true, the function will wait for the image to be generated and uploaded\n            before returning the response. This will increase the latency of the function but\n            it allows you to get the image directly in the response without going through the CDN.\n        ",
+      "default": false
+    },
+    "safety_tolerance": {
+      "type": "string",
+      "required": false,
+      "description": "The safety tolerance level for the generated image. 1 being the most strict and 5 being the most permissive.",
+      "default": "2",
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    "guidance_scale": {
+      "type": "number",
+      "required": false,
+      "description": "\n            The CFG (Classifier Free Guidance) scale is a measure of how close you want\n            the model to stick to your prompt when looking for a related image to show you.\n        ",
+      "default": 3.5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "seed": {
+      "type": "integer",
+      "required": false,
+      "description": "\n            The same seed and the same prompt given to the same version of the model\n            will output the same image every time.\n        "
+    },
+    "enhance_prompt": {
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to enhance the prompt for better results.",
+      "default": false
+    }
+  },
+  "optimization_system_prompt": "You are optimizing prompts for FLUX Pro Kontext. Focus on detailed visual descriptions, artistic style, composition, and technical aspects that enhance image quality. Be specific about lighting, colors, textures, and spatial relationships."
 }

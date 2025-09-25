@@ -1,0 +1,113 @@
+{
+  "id": "fal-ai/ideogram/character/edit",
+  "name": "Ideogram Character Edit",
+  "description": "Modify consistent characters while preserving core identity",
+  "category": "Image Editing",
+  "costPerImage": 0.05,
+  "type": "image-edit",
+  "defaultParams": {
+    "style": "AUTO",
+    "expand_prompt": true,
+    "rendering_speed": "BALANCED",
+    "num_images": 1,
+    "sync_mode": false
+  },
+  "supportedAspectRatios": [
+    "1:1",
+    "16:9",
+    "9:16",
+    "4:3",
+    "3:4"
+  ],
+  "supportedFormats": [
+    "jpeg",
+    "png"
+  ],
+  "maxImages": 8,
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "description": "Description of the edit to make"
+    },
+    "style": {
+      "type": "string",
+      "required": false,
+      "description": "The style type to generate with. Cannot be used with style_codes.",
+      "default": "AUTO",
+      "enum": [
+        "AUTO",
+        "REALISTIC",
+        "FICTION"
+      ]
+    },
+    "expand_prompt": {
+      "type": "boolean",
+      "required": false,
+      "description": "Determine if MagicPrompt should be used in generating the request or not.",
+      "default": true
+    },
+    "rendering_speed": {
+      "type": "string",
+      "required": false,
+      "description": "The rendering speed to use.",
+      "default": "BALANCED",
+      "enum": [
+        "TURBO",
+        "BALANCED",
+        "QUALITY"
+      ]
+    },
+    "reference_mask_urls": {
+      "type": "array",
+      "required": false,
+      "description": "A set of masks to apply to the character references. Currently only 1 mask is supported, rest will be ignored. (maximum total size 10MB across all character references). The masks should be in JPEG, PNG or WebP format"
+    },
+    "reference_image_urls": {
+      "type": "array",
+      "required": true,
+      "description": "A set of images to use as character references. Currently only 1 image is supported, rest will be ignored. (maximum total size 10MB across all character references). The images should be in JPEG, PNG or WebP format"
+    },
+    "image_urls": {
+      "required": false,
+      "description": "A set of images to use as style references (maximum total size 10MB across all style references). The images should be in JPEG, PNG or WebP format"
+    },
+    "num_images": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of images to generate.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 8
+    },
+    "image_url": {
+      "type": "string",
+      "required": true,
+      "description": "URL of the image to edit"
+    },
+    "style_codes": {
+      "required": false,
+      "description": "A list of 8 character hexadecimal codes representing the style of the image. Cannot be used in conjunction with style_reference_images or style"
+    },
+    "color_palette": {
+      "required": false,
+      "description": "A color palette for generation, must EITHER be specified via one of the presets (name) or explicitly via hexadecimal representations of the color with optional weights (members)"
+    },
+    "sync_mode": {
+      "type": "boolean",
+      "required": false,
+      "description": "\n            If set to true, the function will wait for the image to be generated and uploaded\n            before returning the response. This will increase the latency of the function but\n            it allows you to get the image directly in the response without going through the CDN.\n        ",
+      "default": false
+    },
+    "seed": {
+      "required": false,
+      "description": "Seed for the random number generator"
+    },
+    "mask_url": {
+      "type": "string",
+      "required": true,
+      "description": "The mask URL to inpaint the image. MUST have the exact same dimensions (width and height) as the input image."
+    }
+  },
+  "optimization_system_prompt": "You are optimizing edit instructions for Ideogram Character Edit. This model excels at precise image modifications while preserving the original image's structure and quality. Focus on: 1) Clear, specific edit instructions that describe exactly what to change. 2) Preserve elements that should remain unchanged by explicitly mentioning what to keep. 3) Use directional and positional language for spatial edits. 4) For style changes, describe the target style in detail. Example: 'change color to red' → 'Change the car's color from blue to bright cherry red while preserving all reflections, shadows, and environmental lighting'"
+}

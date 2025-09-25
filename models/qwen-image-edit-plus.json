@@ -1,0 +1,121 @@
+{
+  "id": "fal-ai/qwen-image-edit-plus",
+  "name": "Qwen Image Edit Plus",
+  "description": "Advanced image editing with Qwen model",
+  "category": "Image Editing",
+  "costPerImage": 0.04,
+  "type": "image-edit",
+  "defaultParams": {
+    "num_images": 1,
+    "image_size": "square_hd",
+    "enable_safety_checker": true,
+    "acceleration": "regular",
+    "output_format": "png",
+    "sync_mode": false,
+    "guidance_scale": 4,
+    "num_inference_steps": 50,
+    "negative_prompt": " "
+  },
+  "supportedAspectRatios": [
+    "1:1",
+    "16:9",
+    "9:16",
+    "4:3",
+    "3:4"
+  ],
+  "supportedFormats": [
+    "jpeg",
+    "png"
+  ],
+  "maxImages": 4,
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "description": "Description of the edit to make"
+    },
+    "num_images": {
+      "type": "integer",
+      "required": false,
+      "description": "The number of images to generate.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 4
+    },
+    "image_size": {
+      "required": false,
+      "description": "The size of the generated image.",
+      "default": "square_hd"
+    },
+    "enable_safety_checker": {
+      "type": "boolean",
+      "required": false,
+      "description": "If set to true, the safety checker will be enabled.",
+      "default": true
+    },
+    "acceleration": {
+      "type": "string",
+      "required": false,
+      "description": "Acceleration level for image generation. Options: 'none', 'regular'. Higher acceleration increases speed. 'regular' balances speed and quality.",
+      "default": "regular",
+      "enum": [
+        "none",
+        "regular"
+      ]
+    },
+    "output_format": {
+      "type": "string",
+      "required": false,
+      "description": "The format of the generated image.",
+      "default": "png",
+      "enum": [
+        "jpeg",
+        "png"
+      ]
+    },
+    "sync_mode": {
+      "type": "boolean",
+      "required": false,
+      "description": "\n            If set to true, the function will wait for the image to be generated and uploaded\n            before returning the response. This will increase the latency of the function but\n            it allows you to get the image directly in the response without going through the CDN.\n        ",
+      "default": false
+    },
+    "guidance_scale": {
+      "type": "number",
+      "required": false,
+      "description": "\n            The CFG (Classifier Free Guidance) scale is a measure of how close you want\n            the model to stick to your prompt when looking for a related image to show you.\n        ",
+      "default": 4,
+      "minimum": 0,
+      "maximum": 20
+    },
+    "num_inference_steps": {
+      "type": "integer",
+      "required": false,
+      "description": "The number of inference steps to perform.",
+      "default": 50,
+      "minimum": 2,
+      "maximum": 100
+    },
+    "image_urls": {
+      "type": "array",
+      "required": true,
+      "description": "The URLs of the images to edit."
+    },
+    "negative_prompt": {
+      "type": "string",
+      "required": false,
+      "description": "The negative prompt for the generation",
+      "default": " "
+    },
+    "seed": {
+      "type": "integer",
+      "required": false,
+      "description": "\n            The same seed and the same prompt given to the same version of the model\n            will output the same image every time.\n        "
+    },
+    "image_url": {
+      "type": "string",
+      "required": true,
+      "description": "URL of the image to edit"
+    }
+  },
+  "optimization_system_prompt": "You are optimizing edit instructions for Qwen Image Edit Plus. This model excels at precise image modifications while preserving the original image's structure and quality. Focus on: 1) Clear, specific edit instructions that describe exactly what to change. 2) Preserve elements that should remain unchanged by explicitly mentioning what to keep. 3) Use directional and positional language for spatial edits. 4) For style changes, describe the target style in detail. Example: 'change color to red' → 'Change the car's color from blue to bright cherry red while preserving all reflections, shadows, and environmental lighting'"
+}

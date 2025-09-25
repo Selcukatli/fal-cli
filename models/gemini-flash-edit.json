@@ -1,0 +1,36 @@
+{
+  "id": "fal-ai/gemini-flash-edit",
+  "name": "Gemini Flash Edit",
+  "description": "Edit images using Google Gemini with natural language",
+  "category": "Image Editing",
+  "costPerImage": 0.04,
+  "type": "image-edit",
+  "defaultParams": {
+    "num_images": 1
+  },
+  "supportedAspectRatios": [
+    "1:1",
+    "16:9",
+    "9:16",
+    "4:3",
+    "3:4"
+  ],
+  "supportedFormats": [
+    "jpeg",
+    "png"
+  ],
+  "maxImages": 4,
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "description": "Description of the edit to make"
+    },
+    "image_url": {
+      "type": "string",
+      "required": true,
+      "description": "URL of the image to edit"
+    }
+  },
+  "optimization_system_prompt": "You are optimizing edit instructions for Gemini Flash Edit. This model excels at precise image modifications while preserving the original image's structure and quality. Focus on: 1) Clear, specific edit instructions that describe exactly what to change. 2) Preserve elements that should remain unchanged by explicitly mentioning what to keep. 3) Use directional and positional language for spatial edits. 4) For style changes, describe the target style in detail. Example: 'change color to red' → 'Change the car's color from blue to bright cherry red while preserving all reflections, shadows, and environmental lighting'"
+}

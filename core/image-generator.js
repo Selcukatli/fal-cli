@@ -175,11 +175,35 @@ export function extractImageUrls(result) {
       }
     });
   } else if (result.image && result.image.url) {
+    // Single image response (common for edit models)
     images.push(result.image.url);
+  } else if (result.image && typeof result.image === 'string') {
+    // Direct image URL string
+    images.push(result.image);
+  } else if (result.edited_image && result.edited_image.url) {
+    // Some edit models return edited_image
+    images.push(result.edited_image.url);
+  } else if (result.output && result.output.url) {
+    // Direct output URL
+    images.push(result.output.url);
+  } else if (result.output && result.output.image) {
+    // Output with nested image
+    if (result.output.image.url) {
+      images.push(result.output.image.url);
+    } else if (typeof result.output.image === 'string') {
+      images.push(result.output.image);
+    }
   } else if (result.data && result.data.images) {
     result.data.images.forEach(img => {
       if (img.url) images.push(img.url);
     });
+  } else if (result.data && result.data.image) {
+    // Single image in data
+    if (result.data.image.url) {
+      images.push(result.data.image.url);
+    } else if (typeof result.data.image === 'string') {
+      images.push(result.data.image);
+    }
   } else if (result.output && result.output.images) {
     result.output.images.forEach(img => {
       if (img.url) images.push(img.url);

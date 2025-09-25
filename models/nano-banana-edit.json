@@ -1,0 +1,67 @@
+{
+  "id": "fal-ai/nano-banana/edit",
+  "name": "Nano Banana Edit",
+  "description": "Google's state-of-the-art image editing model",
+  "category": "Image Editing",
+  "costPerImage": 0.04,
+  "type": "image-edit",
+  "defaultParams": {
+    "num_images": 1,
+    "sync_mode": false,
+    "output_format": "jpeg"
+  },
+  "supportedAspectRatios": [
+    "1:1",
+    "16:9",
+    "9:16",
+    "4:3",
+    "3:4"
+  ],
+  "supportedFormats": [
+    "jpeg",
+    "png"
+  ],
+  "maxImages": 4,
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "description": "Description of the edit to make"
+    },
+    "num_images": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of images to generate",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 4
+    },
+    "sync_mode": {
+      "type": "boolean",
+      "required": false,
+      "description": "When true, images will be returned as data URIs instead of URLs.",
+      "default": false
+    },
+    "image_urls": {
+      "type": "array",
+      "required": true,
+      "description": "List of URLs of input images for editing."
+    },
+    "output_format": {
+      "type": "string",
+      "required": false,
+      "description": "Output format for the images",
+      "default": "jpeg",
+      "enum": [
+        "jpeg",
+        "png"
+      ]
+    },
+    "image_url": {
+      "type": "string",
+      "required": true,
+      "description": "URL of the image to edit"
+    }
+  },
+  "optimization_system_prompt": "You are optimizing edit instructions for Nano Banana Edit. This model excels at precise image modifications while preserving the original image's structure and quality. Focus on: 1) Clear, specific edit instructions that describe exactly what to change. 2) Preserve elements that should remain unchanged by explicitly mentioning what to keep. 3) Use directional and positional language for spatial edits. 4) For style changes, describe the target style in detail. Example: 'change color to red' → 'Change the car's color from blue to bright cherry red while preserving all reflections, shadows, and environmental lighting'"
+}

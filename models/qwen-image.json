@@ -4,15 +4,116 @@
   "description": "High-quality text-to-image model with excellent text rendering",
   "category": "General Purpose",
   "costPerImage": 0.05,
+  "type": "text-to-image",
   "defaultParams": {
+    "num_images": 1,
     "image_size": "landscape_4_3",
-    "num_inference_steps": 30,
+    "acceleration": "none",
+    "output_format": "png",
+    "sync_mode": false,
+    "loras": [],
     "guidance_scale": 2.5,
-    "enable_safety_checker": true,
-    "output_format": "png"
+    "num_inference_steps": 30,
+    "negative_prompt": " ",
+    "enable_safety_checker": true
   },
-  "supportedAspectRatios": ["landscape_4_3", "portrait_3_4", "square", "landscape_16_9", "portrait_9_16"],
-  "supportedFormats": ["jpeg", "png"],
+  "supportedAspectRatios": [
+    "1:1",
+    "16:9",
+    "9:16",
+    "4:3",
+    "3:4"
+  ],
+  "supportedFormats": [
+    "jpeg",
+    "png"
+  ],
   "maxImages": 4,
-  "optimization_system_prompt": "You are optimizing prompts for Qwen Image, which excels at accurate text rendering and typography integration within images using advanced dual-encoding mechanisms. This model interprets text-based prompts with exceptional precision for character accuracy and typographic fidelity. Focus on: 1) Specify exact text content with precise spelling and character accuracy - the model excels at rendering complex scripts, rare characters, and multi-language text with high fidelity. 2) Describe detailed typographic specifications including font characteristics, text sizing, spacing, and alignment - the model responds well to specific typography terminology. 3) Structure prompts with clear text-image integration descriptions - explain how text elements relate spatially and visually to surrounding image components. 4) Leverage the model's strength in text hierarchy and readability by describing text layering, contrast relationships, and visual prominence within the composition. 5) Include specific descriptions of text styling effects like shadows, outlines, textures, and material properties applied to letterforms. 6) Build prompts with detailed text positioning and environmental integration - describe how text interacts with lighting, surfaces, and background elements. Example optimizations: 'vintage coffee shop sign' → 'weathered wooden sign displaying CAFÉ NOIR in hand-painted serif letterforms, individual characters showing authentic paint wear patterns, text positioned with balanced spacing and centered alignment, cream-colored subtitle EST. 1892 in smaller sans-serif characters below main text, letters integrated naturally with wood grain texture and surface weathering'"
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "description": "The prompt to generate the image with"
+    },
+    "num_images": {
+      "type": "integer",
+      "required": false,
+      "description": "The number of images to generate.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 4
+    },
+    "image_size": {
+      "required": false,
+      "description": "The size of the generated image.",
+      "default": "landscape_4_3"
+    },
+    "acceleration": {
+      "type": "string",
+      "required": false,
+      "description": "Acceleration level for image generation. Options: 'none', 'regular', 'high'. Higher acceleration increases speed. 'regular' balances speed and quality. 'high' is recommended for images without text.",
+      "default": "none",
+      "enum": [
+        "none",
+        "regular",
+        "high"
+      ]
+    },
+    "output_format": {
+      "type": "string",
+      "required": false,
+      "description": "The format of the generated image.",
+      "default": "png",
+      "enum": [
+        "jpeg",
+        "png"
+      ]
+    },
+    "sync_mode": {
+      "type": "boolean",
+      "required": false,
+      "description": "\n            If set to true, the function will wait for the image to be generated and uploaded\n            before returning the response. This will increase the latency of the function but\n            it allows you to get the image directly in the response without going through the CDN.\n        ",
+      "default": false
+    },
+    "loras": {
+      "type": "array",
+      "required": false,
+      "description": "\n            The LoRAs to use for the image generation. You can use up to 3 LoRAs\n            and they will be merged together to generate the final image.\n        ",
+      "default": []
+    },
+    "guidance_scale": {
+      "type": "number",
+      "required": false,
+      "description": "\n            The CFG (Classifier Free Guidance) scale is a measure of how close you want\n            the model to stick to your prompt when looking for a related image to show you.\n        ",
+      "default": 2.5,
+      "minimum": 0,
+      "maximum": 20
+    },
+    "num_inference_steps": {
+      "type": "integer",
+      "required": false,
+      "description": "The number of inference steps to perform.",
+      "default": 30,
+      "minimum": 2,
+      "maximum": 250
+    },
+    "seed": {
+      "type": "integer",
+      "required": false,
+      "description": "\n            The same seed and the same prompt given to the same version of the model\n            will output the same image every time.\n        "
+    },
+    "negative_prompt": {
+      "type": "string",
+      "required": false,
+      "description": "The negative prompt for the generation",
+      "default": " "
+    },
+    "enable_safety_checker": {
+      "type": "boolean",
+      "required": false,
+      "description": "If set to true, the safety checker will be enabled.",
+      "default": true
+    }
+  },
+  "optimization_system_prompt": "You are optimizing prompts for Qwen Image. Focus on detailed visual descriptions, artistic style, composition, and technical aspects that enhance image quality. Be specific about lighting, colors, textures, and spatial relationships."
 }

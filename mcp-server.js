@@ -613,14 +613,16 @@ server.setRequestHandler(CallToolRequestSchema, handleErrors(async (request) => 
     }
 
     case 'list_models': {
-      const { type, provider, max_cost, quality } = args;
+      const { type, provider, max_cost, quality } = args || {};
 
       // Load models with enhanced filtering
-      let models = await getFilteredModels({
-        type,
-        provider,
-        maxCost: max_cost
-      });
+      // Only pass filters if they're actually provided
+      const filters = {};
+      if (type) filters.type = type;
+      if (provider) filters.provider = provider;
+      if (max_cost) filters.maxCost = max_cost;
+
+      let models = await getFilteredModels(filters);
 
       // Apply quality-based intelligent sorting
       if (quality) {
@@ -638,7 +640,7 @@ server.setRequestHandler(CallToolRequestSchema, handleErrors(async (request) => 
       }
 
       // Enhanced response with intelligent insights
-      return {
+      const response = {
         models: models.map(model => ({
           id: model.id,
           name: model.name,
@@ -667,6 +669,15 @@ server.setRequestHandler(CallToolRequestSchema, handleErrors(async (request) => 
             (m.defaultParams?.num_inference_steps || 28) <= 28
           ).slice(0, 3).map(m => m.id)
         }
+      };
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify(response, null, 2)
+          }
+        ]
       };
     }
 

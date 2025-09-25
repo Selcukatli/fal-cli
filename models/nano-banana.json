@@ -1,0 +1,57 @@
+{
+  "id": "fal-ai/nano-banana",
+  "name": "Nano Banana",
+  "description": "Google's state-of-the-art image generation model",
+  "category": "Advanced",
+  "costPerImage": 0.04,
+  "type": "text-to-image",
+  "defaultParams": {
+    "num_images": 1,
+    "sync_mode": false,
+    "output_format": "jpeg"
+  },
+  "supportedAspectRatios": [
+    "1:1",
+    "16:9",
+    "9:16",
+    "4:3",
+    "3:4"
+  ],
+  "supportedFormats": [
+    "jpeg",
+    "png"
+  ],
+  "maxImages": 4,
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "description": "The prompt for image generation"
+    },
+    "num_images": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of images to generate",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 4
+    },
+    "sync_mode": {
+      "type": "boolean",
+      "required": false,
+      "description": "When true, images will be returned as data URIs instead of URLs.",
+      "default": false
+    },
+    "output_format": {
+      "type": "string",
+      "required": false,
+      "description": "Output format for the images",
+      "default": "jpeg",
+      "enum": [
+        "jpeg",
+        "png"
+      ]
+    }
+  },
+  "optimization_system_prompt": "You are optimizing prompts for Nano Banana. Focus on detailed visual descriptions, artistic style, composition, and technical aspects that enhance image quality. Be specific about lighting, colors, textures, and spatial relationships."
+}

@@ -4,14 +4,101 @@
   "description": "Latest FLUX Pro model with ultra-high quality output",
   "category": "Ultra Quality",
   "costPerImage": 0.06,
+  "type": "text-to-image",
   "defaultParams": {
     "aspect_ratio": "16:9",
+    "enhance_prompt": false,
     "num_images": 1,
-    "guidance_scale": 3.5,
-    "num_inference_steps": 28
+    "output_format": "jpeg",
+    "sync_mode": false,
+    "safety_tolerance": "2",
+    "enable_safety_checker": true,
+    "raw": false
   },
-  "supportedAspectRatios": ["1:1", "4:3", "3:4", "16:9", "9:16", "21:9", "9:21"],
-  "supportedFormats": ["jpeg", "png"],
+  "supportedAspectRatios": [
+    "1:1",
+    "16:9",
+    "9:16",
+    "4:3",
+    "3:4"
+  ],
+  "supportedFormats": [
+    "jpeg",
+    "png"
+  ],
   "maxImages": 4,
-  "optimization_system_prompt": "You are optimizing prompts for FLUX Pro Ultra v1.1, which excels at ultra-high resolution detail generation (2K-4MP) with exceptional material texture fidelity and micro-detail precision. This model interprets prompts with focus on surface textures, material properties, and fine detail resolution. Focus on: 1) Emphasize specific material descriptions and surface texture details - the model excels at rendering complex material properties like metal reflections, fabric weaves, and organic textures. 2) Use precise descriptive language for micro-details and surface characteristics - describe how light interacts with different materials and surfaces. 3) Structure prompts with detailed texture hierarchies - from macro composition down to microscopic surface details that the model can render at high resolution. 4) Leverage the model's strength in material authenticity - specify exact material properties, surface treatments, and texture variations. 5) Include detailed lighting descriptions that reveal surface characteristics - the model responds well to specific lighting angles and reflection patterns. 6) Build prompts with layered detail descriptions from overall form to intricate surface textures. Example optimizations: 'elegant jewelry' → 'platinum ring featuring precisely cut diamond with crisp facet edges, hand-engraved filigree patterns creating intricate surface textures, polished metal surfaces reflecting ambient light with mirror-like clarity, fine surface scratches and tool marks revealing handcrafted authenticity, crystal-clear gemstone displaying internal light refraction and fire dispersion patterns'"
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "description": "The prompt to generate an image from."
+    },
+    "aspect_ratio": {
+      "required": false,
+      "description": "The aspect ratio of the generated image.",
+      "default": "16:9"
+    },
+    "enhance_prompt": {
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to enhance the prompt for better results.",
+      "default": false
+    },
+    "num_images": {
+      "type": "integer",
+      "required": false,
+      "description": "The number of images to generate.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 4
+    },
+    "output_format": {
+      "type": "string",
+      "required": false,
+      "description": "The format of the generated image.",
+      "default": "jpeg",
+      "enum": [
+        "jpeg",
+        "png"
+      ]
+    },
+    "sync_mode": {
+      "type": "boolean",
+      "required": false,
+      "description": "\n            If set to true, the function will wait for the image to be generated and uploaded\n            before returning the response. This will increase the latency of the function but\n            it allows you to get the image directly in the response without going through the CDN.\n        ",
+      "default": false
+    },
+    "safety_tolerance": {
+      "type": "string",
+      "required": false,
+      "description": "The safety tolerance level for the generated image. 1 being the most strict and 5 being the most permissive.",
+      "default": "2",
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    "enable_safety_checker": {
+      "type": "boolean",
+      "required": false,
+      "description": "If set to true, the safety checker will be enabled.",
+      "default": true
+    },
+    "seed": {
+      "type": "integer",
+      "required": false,
+      "description": "\n            The same seed and the same prompt given to the same version of the model\n            will output the same image every time.\n        "
+    },
+    "raw": {
+      "type": "boolean",
+      "required": false,
+      "description": "Generate less processed, more natural-looking images.",
+      "default": false
+    }
+  },
+  "optimization_system_prompt": "You are optimizing prompts for FLUX Pro Ultra v1.1. Focus on detailed visual descriptions, artistic style, composition, and technical aspects that enhance image quality. Be specific about lighting, colors, textures, and spatial relationships."
 }
